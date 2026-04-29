@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONO DRIP — Black & White Apparel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --mid: #888;
+    --border: #222;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor.hovered { width: 32px; height: 32px; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: transparent;
+    mix-blend-mode: normal;
+  }
+  nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+    z-index: -1;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+  .nav-cta:hover { opacity: 0.8; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 75% 50%, #1a1a1a 0%, transparent 70%),
+      var(--black);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1.2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--mid);
+  }
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-headline em {
+    font-style: italic;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 300;
+    font-size: 0.38em;
+    display: block;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    margin-bottom: 0.4rem;
+  }
+  .hero-sub {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 260px;
+  }
+  .hero-scroll {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: var(--mid);
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+    50% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+    background: var(--black);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--mid);
+    padding: 0 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .marquee-item span {
+    width: 4px;
+    height: 4px;
+    background: var(--mid);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .about-label::before {
+    content: '01';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: var(--border);
+  }
+  .about-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+  }
+  .about-right p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+  }
+  .about-right p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  /* ── PRODUCTS ── */
+  #products {
+    padding: 8rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '02';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: var(--border);
+  }
+  .section-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.92;
+  }
+  .section-note {
+    font-size: 0.75rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    max-width: 180px;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .product-card {
+    background: var(--black);
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+  }
+  .product-visual {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-visual svg {
+    width: 70%;
+    height: 70%;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .product-card:hover .product-visual svg {
+    transform: scale(1.08) translateY(-8px);
+  }
+  .product-bg-white { background: #e8e8e2; }
+  .product-bg-black { background: #111; }
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0);
+    transition: background 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card:hover .product-overlay { background: rgba(10,10,10,0.25); }
+  .product-overlay-btn {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--white);
+    color: var(--black);
+    padding: 0.7rem 1.5rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s;
+    cursor: pointer;
+    border: none;
+  }
+  .product-card:hover .product-overlay-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .product-info {
+    padding: 1.2rem 1.2rem 1.6rem;
+    border-top: 1px solid var(--border);
+  }
+  .product-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.4rem;
+  }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .product-price {
+    font-size: 0.8rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #process {
+    padding: 8rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .process-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .process-label::before {
+    content: '03';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: var(--border);
+  }
+  .process-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.92;
+    margin-bottom: 5rem;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .step {
+    background: var(--black);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+  .step:hover { background: #111; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s ease;
+  }
+  .step:hover .step-num { color: #333; }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .step-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--mid);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .contact-label::before {
+    content: '04';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: var(--border);
+  }
+  .contact-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.92;
+    margin-bottom: 1.5rem;
+  }
+  .contact-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--mid);
+    margin-bottom: 2.5rem;
+  }
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-channel {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .contact-channel:hover {
+    border-color: var(--white);
+    background: #111;
+  }
+  .contact-channel-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .contact-channel-info { flex: 1; }
+  .contact-channel-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.2rem;
+  }
+  .contact-channel-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .contact-arrow { color: var(--mid); font-size: 1.2rem; }
+
+  /* ── ORDER FORM ── */
+  .order-form-wrap {}
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    color: var(--white);
+  }
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+  .form-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .form-control {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-control:focus { border-color: var(--white); }
+  .form-control::placeholder { color: #444; }
+  select.form-control option { background: var(--black); color: var(--white); }
+  textarea.form-control { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1.1rem;
+    cursor: crosshair;
+    margin-top: 0.5rem;
+    transition: opacity 0.3s ease;
+  }
+  .form-submit:hover { opacity: 0.85; }
+  .form-note {
+    font-size: 0.65rem;
+    color: #444;
+    text-align: center;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 4rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+  .footer-col-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+  .footer-made {
+    font-size: 0.65rem;
+    color: #333;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 0 1.5rem 3rem; }
+    #about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2.5rem; }
+    #products { padding: 5rem 1.5rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    #process { padding: 5rem 1.5rem; }
+    .steps-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .footer-bottom { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .section-note { text-align: left; }
+  }
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="#hero" class="nav-logo">MONO DRIP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">Est. 2024 — Hyderabad, India</p>
+  <h1 class="hero-headline">
+    <em>Only Black. Only White.</em>
+    MONO<br>DRIP
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-desc">Custom printed hoodies and oversized tees. Two colours, zero compromise. Pure statement.</p>
+    <div class="hero-scroll">Scroll</div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-left reveal">
+    <p class="about-label">Our Story</p>
+    <h2 class="about-headline">LESS<br>COLOUR,<br>MORE<br>SOUL.</h2>
+  </div>
+  <div class="about-right reveal reveal-delay-2">
+    <p>
+      <strong>Mono Drip was built on one rule:</strong> when you strip away the noise, only the real stays. We chose black and white — not as a limitation, but as a statement.
+    </p>
+    <p>
+      Every hoodie, every oversized tee we produce is <strong>custom printed</strong> — cut from quality fabric and finished with precision. No excess, no clutter. Just the drip.
+    </p>
+    <p>
+      This is streetwear without the distraction. Wear it loud by saying nothing at all.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Core pieces</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Colours only</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Custom printed</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Compromises</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">The Collection</p>
+      <h2 class="section-headline">DROP<br>ONE</h2>
+    </div>
+    <p class="section-note">All pieces custom printed on demand.</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- Black Hoodie -->
+    <div class="product-card reveal">
+      <div class="product-visual product-bg-black">
+        <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 30 L30 60 L10 80 L30 95 L30 200 L170 200 L170 95 L190 80 L170 60 L140 30 C140 30 130 50 100 50 C70 50 60 30 60 30Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+          <path d="M60 30 L30 60" stroke="#333" stroke-width="1"/>
+          <path d="M140 30 L170 60" stroke="#333" stroke-width="1"/>
+          <path d="M10 80 L30 95" stroke="#444" stroke-width="1"/>
+          <path d="M190 80 L170 95" stroke="#444" stroke-width="1"/>
+          <rect x="85" y="110" width="30" height="3" rx="1.5" fill="#333"/>
+          <text x="100" y="165" font-family="'Bebas Neue', sans-serif" font-size="18" fill="#2a2a2a" text-anchor="middle" letter-spacing="3">MD</text>
+        </svg>
+        <div class="product-overlay">
+          <button class="product-overlay-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order This</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-tag">Hoodie</p>
+        <p class="product-name">SHADOW PULL</p>
+        <p class="product-price">Black Hoodie</p>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#f5f5f0;margin-top:0.5rem;letter-spacing:0.05em;">&#x20B9; <span id="price-bh">Price TBA</span></p>
+      </div>
+    </div>
+
+    <!-- White Hoodie -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-visual product-bg-white">
+        <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 30 L30 60 L10 80 L30 95 L30 200 L170 200 L170 95 L190 80 L170 60 L140 30 C140 30 130 50 100 50 C70 50 60 30 60 30Z" fill="#f0f0ea" stroke="#ccc" stroke-width="1.5"/>
+          <path d="M60 30 L30 60" stroke="#ccc" stroke-width="1"/>
+          <path d="M140 30 L170 60" stroke="#ccc" stroke-width="1"/>
+          <path d="M10 80 L30 95" stroke="#ccc" stroke-width="1"/>
+          <path d="M190 80 L170 95" stroke="#ccc" stroke-width="1"/>
+          <rect x="85" y="110" width="30" height="3" rx="1.5" fill="#ccc"/>
+          <text x="100" y="165" font-family="'Bebas Neue', sans-serif" font-size="18" fill="#ddd" text-anchor="middle" letter-spacing="3">MD</text>
+        </svg>
+        <div class="product-overlay">
+          <button class="product-overlay-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order This</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-tag">Hoodie</p>
+        <p class="product-name">GHOST PULL</p>
+        <p class="product-price">White Hoodie</p>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#f5f5f0;margin-top:0.5rem;letter-spacing:0.05em;">&#x20B9; <span id="price-wh">Price TBA</span></p>
+      </div>
+    </div>
+
+    <!-- Black Oversized Tee -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-visual product-bg-black">
+        <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 25 L20 55 L5 75 L30 90 L30 205 L170 205 L170 90 L195 75 L180 55 L145 25 L100 35 L55 25Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+          <path d="M55 25 L30 90" stroke="#2a2a2a" stroke-width="0.5"/>
+          <path d="M145 25 L170 90" stroke="#2a2a2a" stroke-width="0.5"/>
+          <text x="100" y="145" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#2a2a2a" text-anchor="middle" letter-spacing="4">MONO</text>
+          <text x="100" y="168" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#2a2a2a" text-anchor="middle" letter-spacing="4">DRIP</text>
+        </svg>
+        <div class="product-overlay">
+          <button class="product-overlay-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order This</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-tag">Oversized Tee</p>
+        <p class="product-name">VOID TEE</p>
+        <p class="product-price">Black Oversized Tee</p>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#f5f5f0;margin-top:0.5rem;letter-spacing:0.05em;">&#x20B9; <span id="price-bt">Price TBA</span></p>
+      </div>
+    </div>
+
+    <!-- White Oversized Tee -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-visual product-bg-white">
+        <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 25 L20 55 L5 75 L30 90 L30 205 L170 205 L170 90 L195 75 L180 55 L145 25 L100 35 L55 25Z" fill="#f0f0ea" stroke="#ccc" stroke-width="1.5"/>
+          <path d="M55 25 L30 90" stroke="#ddd" stroke-width="0.5"/>
+          <path d="M145 25 L170 90" stroke="#ddd" stroke-width="0.5"/>
+          <text x="100" y="145" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#ccc" text-anchor="middle" letter-spacing="4">MONO</text>
+          <text x="100" y="168" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#ccc" text-anchor="middle" letter-spacing="4">DRIP</text>
+        </svg>
+        <div class="product-overlay">
+          <button class="product-overlay-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order This</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-tag">Oversized Tee</p>
+        <p class="product-name">BLANK TEE</p>
+        <p class="product-price">White Oversized Tee</p>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#f5f5f0;margin-top:0.5rem;letter-spacing:0.05em;">&#x20B9; <span id="price-wt">Price TBA</span></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="process">
+  <p class="process-label reveal">How It Works</p>
+  <h2 class="process-headline reveal">3 STEPS<br>TO YOUR<br>DRIP.</h2>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Choose Your Piece</h3>
+      <p class="step-desc">Pick from our core four: Black Hoodie, White Hoodie, Black Oversized Tee, or White Oversized Tee. All custom printed.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Send Your Order</h3>
+      <p class="step-desc">Fill out the order form below or DM us directly on Instagram. Tell us your size, quantity, and any custom print details you want.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <h3 class="step-title">We Drip It Out</h3>
+      <p class="step-desc">We print and deliver your order. Every piece is handled with care. No shortcuts. Pure Mono Drip quality, every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="reveal">
+    <p class="contact-label">Contact &amp; Order</p>
+    <h2 class="contact-headline">GET<br>YOUR<br>DRIP.</h2>
+    <p class="contact-desc">Ready to order or have a question? Reach us through any of the channels below. We usually respond within 24 hours.</p>
+    <div class="contact-channels">
+      <a href="https://instagram.com/MONODRIP.IN" class="contact-channel" target="_blank">
+        <div class="contact-channel-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5f5f0" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="#f5f5f0" stroke="none"/>
+          </svg>
+        </div>
+        <div class="contact-channel-info">
+          <div class="contact-channel-label">Instagram</div>
+          <div class="contact-channel-value">@MONODRIP.IN</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </a>
+      <a href="https://wa.me/919398086102" class="contact-channel" target="_blank">
+        <div class="contact-channel-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5f5f0" stroke-width="1.5">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="contact-channel-info">
+          <div class="contact-channel-label">WhatsApp</div>
+          <div class="contact-channel-value">+91 93980 86102</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </a>
+      <a href="mailto:monodrip75@gmail.com" class="contact-channel">
+        <div class="contact-channel-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5f5f0" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 7l-10 7L2 7"/>
+          </svg>
+        </div>
+        <div class="contact-channel-info">
+          <div class="contact-channel-label">Email</div>
+          <div class="contact-channel-value">monodrip75@gmail.com</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ORDER FORM -->
+  <div class="order-form-wrap reveal reveal-delay-2">
+    <p class="form-title">PLACE AN ORDER</p>
+    <div id="formSuccess" style="display:none; background:#111; border:1px solid #333; padding:2rem; text-align:center; margin-bottom:1rem;">
+      <p style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; margin-bottom:0.5rem;">ORDER RECEIVED 🤘</p>
+      <p style="font-size:0.8rem; color:#888;">We'll be in touch within 24 hours. Stay dripped.</p>
+    </div>
+    <div id="orderForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" id="fname" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="lname" placeholder="Last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp / Phone</label>
+        <input type="tel" class="form-control" id="phone" placeholder="+91 93980 86102">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Product</label>
+          <select class="form-control" id="product">
+            <option value="">Select piece</option>
+            <option>Black Hoodie</option>
+            <option>White Hoodie</option>
+            <option>Black Oversized Tee</option>
+            <option>White Oversized Tee</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Size</label>
+          <select class="form-control" id="size">
+            <option value="">Select size</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantity</label>
+        <input type="number" class="form-control" id="qty" placeholder="1" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Custom Print Details (optional)</label>
+        <textarea class="form-control" id="notes" placeholder="Describe any custom print, text, or graphic you want..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">SUBMIT ORDER</button>
+      <p class="form-note">By submitting, we'll contact you on WhatsApp to confirm details &amp; pricing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">MONO DRIP</div>
+    <p class="footer-tagline">Only black. Only white.<br>Hyderabad, India.</p>
+  </div>
+  <div>
+    <p class="footer-col-title">Navigate</p>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Collection</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#contact">Order</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Follow Us</p>
+    <ul class="footer-links">
+      <li><a href="https://instagram.com/MONODRIP.IN" target="_blank">Instagram</a></li>
+      <li><a href="https://wa.me/919398086102" target="_blank">WhatsApp</a></li>
+      <li><a href="mailto:monodrip75@gmail.com">Email Us</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2025 Mono Drip. All rights reserved.</span>
+  <span class="footer-made">Made with precision — Hyderabad</span>
+</div>
+
+<script>
+  /* CURSOR */
+  const cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .product-card, .contact-channel').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('hovered'));
+  });
+
+  /* MARQUEE */
+  const items = ['BLACK HOODIES','WHITE HOODIES','OVERSIZED TEES','CUSTOM PRINTS','HYDERABAD','MONO DRIP','DROP ONE'];
+  const track = document.getElementById('marqueeTrack');
+  const repeated = [...items, ...items, ...items, ...items];
+  track.innerHTML = repeated.map(t => `<span class="marquee-item">${t}<span></span></span>`).join('');
+
+  /* SCROLL REVEAL */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ORDER FORM */
+  function submitOrder() {
+    const fname = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const product = document.getElementById('product').value;
+    const size = document.getElementById('size').value;
+    if (!fname || !phone || !product || !size) {
+      alert('Please fill in your name, phone, product, and size.');
+      return;
+    }
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    const qty = document.getElementById('qty').value || '1';
+    const notes = document.getElementById('notes').value;
+    const msg = encodeURIComponent(`Hi Mono Drip! 👋\n\nNew Order:\nName: ${fname}\nProduct: ${product}\nSize: ${size}\nQty: ${qty}${notes ? '\nNotes: ' + notes : ''}`);
+    setTimeout(() => { window.open('https://wa.me/919398086102?text=' + msg, '_blank'); }, 800);
+  }
+
+  /* NAVBAR SCROLL */
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.backdropFilter = window.scrollY > 80 ? 'blur(12px)' : 'none';
+  });
+</script>
+</body>
+</html>
